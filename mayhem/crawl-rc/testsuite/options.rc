@@ -1,0 +1,10 @@
+name = op
+species = Minotaur
+background = Artificer
+pregen_dungeon = false
+default_manual_training = true
+autofight_stop = 50
+hp_warning = 30
+message_colour ^= mute:You hear
+drop_filter += useless_item
+: crawl.mpr(string.format("%d", crawl.random_range(3, 4)))

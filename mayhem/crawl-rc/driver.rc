@@ -1,0 +1,20 @@
+# mayhem/crawl-rc/driver.rc — loaded AFTER the fuzzed rc file (-extra-opt-last include=...).
+# Headless crawl never reads a key from stdin (every getch returns ESC), so a game only ends when Lua
+# ends it. This wraps the input's own ready() hook: it runs for the first few turns (so the input's
+# sendkeys, prompts and c_answer_prompt hook get exercised), then the game is saved-and-exited
+# (with -no-save nothing is written). Options here override the input's.
+restart_after_game = false
+show_more = false
+{
+local mayhem_user_ready = ready
+local mayhem_turns = 0
+function ready()
+  mayhem_turns = mayhem_turns + 1
+  if mayhem_user_ready and mayhem_turns <= 3 then
+    pcall(mayhem_user_ready)
+    return
+  end
+  c_answer_prompt = nil
+  crawl.sendkeys("Sy")
+end
+}

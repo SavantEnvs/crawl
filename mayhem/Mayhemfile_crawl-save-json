@@ -1,0 +1,8 @@
+project: savantenvs/crawl
+target: crawl-save-json
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/crawl-save-json/testsuite
+cmds:
+  - cmd: /mayhem/crawl-ref/source/crawl -save-json @@
+    timeout: 5
