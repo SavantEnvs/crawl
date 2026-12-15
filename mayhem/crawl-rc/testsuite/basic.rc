@@ -1,0 +1,13 @@
+name = fz
+species = hu
+background = ar
+pregen_dungeon = false
+autopickup = $?!+"/%
+travel_delay = -1
+explore_delay = -1
+{
+function ready()
+  crawl.mpr("Hello " .. you.name())
+  crawl.dump_char()
+end
+}

@@ -1,0 +1,8 @@
+project: savantenvs/crawl
+target: crawl-rc
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/crawl-rc/testsuite
+cmds:
+  - cmd: /mayhem/crawl-ref/source/crawl -no-gdb -headless -no-save -extra-opt-first game_seed=1 -rc @@ -extra-opt-last save_dir=/mayhem/mayhem/descache/src/crawl-ref/source/saves/ -extra-opt-last include=/mayhem/mayhem/crawl-rc/driver.rc
+    timeout: 60

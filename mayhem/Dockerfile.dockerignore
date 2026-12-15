@@ -1,0 +1,13 @@
+# Build context for mayhem/Dockerfile: the FULL repo including .git (the grader uses the history),
+# minus local build outputs and editor cruft. build.sh rebuilds everything in the image.
+*.o
+*.a
+*.d
+crawl-ref/source/crawl
+crawl-ref/source/saves/
+crawl-ref/source/morgue/
+**/__pycache__/
+.DS_Store
+*.swp
+*~
+mayhem/descache/

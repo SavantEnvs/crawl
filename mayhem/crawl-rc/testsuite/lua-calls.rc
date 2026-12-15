@@ -1,0 +1,16 @@
+name = fz
+species = mu
+background = ar
+pregen_dungeon = false
+{
+function ready()
+  local s = crawl.bane_name(1) .. crawl.bane_description(1)
+  local r = crawl.random_range(1, 10) + crawl.div_rand_round(7, 2)
+  crawl.mpr(s .. " " .. r)
+  crawl.sendkeys("S")
+end
+function c_answer_prompt(prompt)
+  if string.find(prompt, "Save") then return false end
+  return nil
+end
+}
